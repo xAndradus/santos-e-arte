@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Santos e Arte</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Santos e Arte">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><meta name="theme-color" content="#fbf1f1">
+<meta name="robots" content="noindex"><meta name="description" content="Flashcards de santos, arquitetura e pintura para crianças.">
+<meta property="og:title" content="Santos e Arte"><meta property="og:description" content="Flashcards de santos, arquitetura e pintura para crianças.">
+<meta property="og:image" content="https://xandradus.github.io/santos-e-arte/icone-512.png">
+<style>
+/* Papel rosado, vinho no texto que importa, capas em rosa antigo, sálvia, azul e lilás. Fontes que já vêm no iPad. */
+*{box-sizing:border-box}
+body{margin:0;background:#fbf1f1;color:#432a33;font:24px/1.4 Baskerville,Palatino,Georgia,serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;margin:0;padding:0;-webkit-appearance:none;border-radius:4px;cursor:pointer}
+button:focus{outline:2px solid #b98a94}
+#topo{position:fixed;top:0;left:0;right:0;height:64px;background:#fffafa;color:#7a3148;border-bottom:4px double #dcb6bf;display:flex;align-items:center;z-index:2}
+.casa #topo{display:none}
+#volta{height:60px;padding:0 20px;font-size:21px}
+#titulo{flex:1;text-align:center;font-size:23px;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#conta{padding:0 20px;font-size:20px}
+#desfaz{height:60px;padding:0 14px;font-size:20px}
+#corpo{max-width:800px;margin:0 auto;padding:88px 24px 136px}
+.casa #corpo{padding-top:26px;padding-bottom:30px;text-align:center}
+#marca{color:#7a3148;font:58px/1.25 'Snell Roundhand','Apple Chancery',Baskerville,cursive;margin:0}
+.florao{display:block;width:240px;height:26px;margin:4px auto 22px;color:#b98a94}
+/* botão não aceita flex no Safari 9: por isso inline-block e float */
+.livro{display:inline-block;vertical-align:top;width:47%;height:318px;margin:0 1.4% 22px;padding:11px;color:#fff;text-align:center;box-shadow:0 2px 5px rgba(80,30,45,.28)}
+.capa{display:block;height:100%;padding:20px 12px 0;border:4px double rgba(255,255,255,.72)}
+.capa svg{display:block;width:104px;height:104px;margin:0 auto 12px}
+.capa b{display:block;font-size:28px;line-height:1.15;font-weight:normal}
+.capa em{display:block;font-size:19px;line-height:1.25;margin-top:4px}
+.capa small{display:block;font-size:18px;margin-top:12px}
+.linha{display:block;width:100%;text-align:left;padding:15px 10px;border-bottom:1px solid #e6c9cf;border-radius:0;overflow:hidden}
+.linha i{float:right;font-size:20px;line-height:34px;color:#7d5a65;margin-left:12px}
+.linha .rever{color:#8c2f4c;font-weight:bold}
+#pe{position:fixed;left:0;right:0;bottom:0;padding:14px 18px;background:#fffafa;border-top:4px double #dcb6bf;display:flex;z-index:2}
+#pe button{flex:1;height:76px;font-size:25px;line-height:1.15;color:#fff;margin:0 6px}
+#pe small{display:block;font-size:18px;font-style:italic}
+#guarda{font-size:18px;font-style:italic;color:#7d5a65}
+.azul{background:#46658c}.verde{background:#4c6e59}.verm{background:#94405a}.ouro{background:#866030}
+.fim{text-align:center;padding-top:70px;font-size:30px;color:#7a3148}
+.fim .florao{margin-bottom:26px}
+#cartao{text-align:center;background:#fffdfd;border:4px double #dcb6bf;padding:24px 22px 20px}
+#cartao img{display:block;margin:0 auto 18px;max-width:100%;max-height:56vh;padding:7px;background:#fff;border:1px solid #dcb6bf}
+#cartao.v img{max-height:38vh}
+.pergunta,.question-panel{font-size:28px}
+.cloze{color:#94305a;font-weight:bold}
+.resposta,.primary-answer,.verdict{margin:14px 0;font-size:34px;line-height:1.2;color:#8c2f4c}
+.primary-answer{font-size:28px}
+.saiba,.section-block{text-align:left;font-size:22px;background:#fbf1f1;padding:13px 16px;margin-top:14px}
+.credito,.source-content,.creator-footer{font-size:15px;font-style:italic;color:#7d5a65;margin-top:12px}
+.flash-header,.section-title{display:none}
+.instruction,.auxilium{font-size:21px;font-style:italic;color:#7d5a65;margin:8px 0}
+.vox{color:#7d5a65}
+hr{border:0;border-top:1px solid #dcb6bf;width:140px;margin:18px auto}
+@font-face{font-family:'Garamond do baralho';src:url(fontes/Regular.ttf)}
+@font-face{font-family:'Garamond do baralho';font-style:italic;src:url(fontes/Italic.ttf)}
+body{font-family:Baskerville,'Garamond do baralho',Palatino,Georgia,serif}
+#topo{padding-top:env(safe-area-inset-top)}
+#salvar{display:block;margin:4px auto 22px;padding:13px 24px;background:#7a3148;color:#fff;font-size:22px}
+.ajuda{text-align:left}.ajuda h2{margin:26px 0 6px;font-size:27px;font-weight:normal;color:#7a3148}.ajuda ol{margin:0;padding-left:28px}.ajuda li{margin:7px 0}
+#rodape{margin-top:14px;font-size:17px;color:#7d5a65}#rodape a{color:#7a3148}
+#quem{display:block;margin:0 auto 20px;padding:4px 14px;font-size:21px;color:#7a3148}#quem small{font-size:18px;text-decoration:underline;margin-left:8px}
+.medalha{display:inline-block;border-radius:50%;color:#fff;vertical-align:middle;box-shadow:0 0 0 3px #fbf1f1,0 0 0 5px #dcb6bf}.medalha svg{display:block;width:100%;height:100%}
+#quem .medalha{width:44px;height:44px;margin-right:12px}
+.perfil{display:inline-block;vertical-align:top;width:150px;margin:8px 6px 22px;padding:8px 0;font-size:23px;line-height:1.2;overflow-wrap:break-word}.perfil .medalha{display:block;width:104px;height:104px;margin:0 auto 14px}
+.perfil .novo{background:#fffafa;color:#a04a63}
+.sub{font-size:26px;font-style:italic;color:#7a3148;margin:0 0 18px}.nota{font-size:18px;color:#7d5a65;margin:0 auto 16px;max-width:480px}
+#nome{display:block;width:100%;max-width:420px;margin:8px auto 24px;padding:12px 14px;font:inherit;font-size:26px;text-align:center;color:inherit;background:#fffdfd;border:4px double #dcb6bf;border-radius:0}
+.escolha{padding:9px;border-radius:50%;margin:3px}.escolha .medalha{width:66px;height:66px}.escolha.sim{background:#7a3148}
+.cores{margin-top:22px}.cor{display:inline-block;margin:0 7px 14px;padding:9px 20px 9px 11px;font-size:23px;background:#fffdfd;border:2px solid #dcb6bf;border-radius:30px}
+.cor span{display:inline-block;width:38px;height:38px;margin-right:12px;border-radius:50%;vertical-align:middle}.cor0 span{background:rgb(160,74,99)}.cor1 span{background:rgb(47,79,122)}
+.cor.sim{border-color:#7a3148;box-shadow:0 0 0 2px #7a3148}
+.erro{min-height:32px;font-size:21px;color:#94405a;margin:0 0 14px}#entra{display:block;margin:0 auto 26px;padding:13px 44px;font-size:24px;background:#7a3148;color:#fff}
+#creditos{text-align:left;font-size:18px}#creditos li{margin:7px 0;overflow-wrap:anywhere}#creditos a{color:#7a3148}#rodape a{text-decoration:underline}
+.fio{display:block;margin:6px auto 14px;padding:8px 14px;font-size:20px;color:#7a3148;text-decoration:underline}
+@media(max-width:600px){body{font-size:21px}#marca{font-size:46px}#corpo{padding-left:14px;padding-right:14px}
+.livro{height:252px;width:48%;margin:0 1% 14px;padding:7px}.capa{padding:14px 5px 0}.capa svg{width:74px;height:74px;margin-bottom:8px}.capa b{font-size:22px}.capa em{font-size:16px}.capa small{font-size:16px;margin-top:8px}
+#cartao{padding:16px 12px}#cartao img{max-height:46vh}.pergunta{font-size:24px}.resposta{font-size:29px}.saiba{font-size:20px}
+#volta{padding:0 12px;font-size:19px}#titulo{font-size:20px}#desfaz{padding:0 6px;font-size:18px}#conta{padding:0 12px 0 6px;font-size:18px}
+#pe{padding:10px 6px}#pe button{font-size:20px;height:68px;margin:0 4px}#pe small{font-size:15px}}
+.azul-tema body{background:#eef3f8;color:#26323f}
+.azul-tema button:focus{outline:2px solid #7f9bb8}
+.azul-tema #topo{background:#fafcfe;color:#25466b;border-bottom:4px double #a9bdd2}
+.azul-tema #marca{color:#25466b}
+.azul-tema .florao{color:#7f9bb8}
+.azul-tema .linha{border-bottom:1px solid #c9d6e3}
+.azul-tema .linha i{color:#506479}
+.azul-tema .linha .rever{color:#1f5585}
+.azul-tema #pe{background:#fafcfe;border-top:4px double #a9bdd2}
+.azul-tema #guarda{color:#506479}
+.azul-tema .verm{background:#97452f}
+.azul-tema .fim{color:#25466b}
+.azul-tema #cartao{background:#fdfeff;border:4px double #a9bdd2}
+.azul-tema #cartao img{border:1px solid #a9bdd2}
+.azul-tema .cloze{color:#1f5585}
+.azul-tema .resposta,.azul-tema .primary-answer,.azul-tema .verdict{color:#1f5585}
+.azul-tema .saiba,.azul-tema .section-block{background:#eef3f8}
+.azul-tema .credito,.azul-tema .source-content,.azul-tema .creator-footer{color:#506479}
+.azul-tema .instruction,.azul-tema .auxilium{color:#506479}
+.azul-tema .vox{color:#506479}
+.azul-tema hr{border-top:1px solid #a9bdd2}
+.azul-tema #salvar{background:#25466b}
+.azul-tema .ajuda h2{color:#25466b}
+.azul-tema #rodape{color:#506479}
+.azul-tema #rodape a{color:#25466b}
+.azul-tema #quem{color:#25466b}
+.azul-tema .medalha{box-shadow:0 0 0 3px #eef3f8,0 0 0 5px #a9bdd2}
+.azul-tema .perfil .novo{background:#fafcfe;color:#2f5a88}
+.azul-tema .sub{color:#25466b}
+.azul-tema .nota{color:#506479}
+.azul-tema #nome{background:#fdfeff;border:4px double #a9bdd2}
+.azul-tema .escolha.sim{background:#25466b}
+.azul-tema .cor{background:#fdfeff;border:2px solid #a9bdd2}
+.azul-tema .cor.sim{border-color:#25466b;box-shadow:0 0 0 2px #25466b}
+.azul-tema .erro{color:#97452f}
+.azul-tema #entra{background:#25466b}
+.azul-tema #creditos a{color:#25466b}
+.azul-tema .fio{color:#25466b}
+</style></head><body>
+<div id="topo"><button id="volta">&#8249; Voltar</button><div id="titulo"></div><button id="desfaz">Desfazer</button><div id="conta"></div></div>
+<div id="corpo"></div><div id="pe"></div>
+<script src="agenda.js"></script><script src="cofre.js"></script><script src="guarda.js"></script>
+<script>
+(function(){
+'use strict';
+var NOVOS=5; // cards novos por dia, em cada livro
+var $=function(i){return document.getElementById(i)}, corpo=$('corpo'), pe=$('pe'), indice=[], volta=null, avisou=false, desfazer=null, guarda='', figuras=[];
+window.onerror=function(m,a,l){corpo.innerHTML='<div class="fim"></div>';corpo.firstChild.textContent='Erro: '+m+' ('+l+')';mandar('ERRO '+m+' '+l)};
+function ler(k){try{return JSON.parse(localStorage.getItem('fc-'+perfil.id+'-'+k))||{}}catch(e){return {}}}
+function gravar(k,p){try{localStorage.setItem('fc-'+perfil.id+'-'+k,JSON.stringify(p))}catch(e){
+  if(!avisou){avisou=true;alert('O progresso não está sendo guardado. Saia da navegação privada.')}}}
+function pegar(u,ok){var x=new XMLHttpRequest();x.open('GET',u);x.onload=function(){
+  if(x.status===200||x.status===0&&x.responseText){ok(JSON.parse(x.responseText))}else{falha()}};x.onerror=falha;x.send()}
+function cartas(u,ok){Guarda.pegar(u,function(t){ok(JSON.parse(t))},falha)}
+function figura(el){var u=el.getAttribute('data-m');Guarda.pegar(u,function(b){var l=(window.URL||window.webkitURL).createObjectURL(new Blob([b],{type:/png$/.test(u)?'image/png':/svg$/.test(u)?'image/svg+xml':'image/jpeg'}));figuras.push(l);el.src=l},function(){el.alt='(figura não guardada)'})}
+// Nada é enviado: o progresso fica no aparelho.
+function mandar(){}
+function falha(){tela('Não abriu',function(){location.reload()});corpo.innerHTML='<div class="fim">Esta parte ainda não está guardada neste aparelho.<br>Abra de novo com internet e espere aparecer “Pronto”.</div>';
+  botoes([['Tentar de novo','azul',function(){location.reload()}]])}
+function tela(t,v){document.body.className='';$('titulo').textContent=t;$('conta').textContent='';$('desfaz').style.display='none';volta=v;$('volta').style.visibility=v?'visible':'hidden';
+  $('volta').style.width=v?'':'20px';corpo.innerHTML='';corpo.style.textAlign='';botoes([]);window.scrollTo(0,0)}
+function botoes(l){pe.innerHTML='';pe.style.display=l.length?'':'none';l.forEach(function(b){var e=document.createElement('button'),s;
+  e.className=b[1];e.textContent=b[0];if(b[3]){s=document.createElement('small');s.textContent=b[3];e.appendChild(s)}e.onclick=b[2];pe.appendChild(e)})}
+$('volta').onclick=function(){if(volta)volta()};
+$('desfaz').onclick=function(){if(desfazer)desfazer()};
+
+/* ---- guardar no iPad: casca no AppCache, cards e imagens no banco ---- */
+var casca='', cards='', baixando=false;
+function situacao(){var t=cards;if(casca==='falhou'&&cards.indexOf('Pronto')===0)t='Os cards estão guardados, mas a página ainda precisa de internet para abrir.';
+  else if(casca===''&&cards.indexOf('Pronto')===0)t='Quase: guardando a página…';guarda=t;if($('guarda'))$('guarda').textContent=t}
+var instalar=null;
+function onde(){return ''}
+function instalado(){return navigator.standalone===true||window.matchMedia&&matchMedia('(display-mode: standalone)').matches}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instalar=e});
+window.addEventListener('appinstalled',function(){instalar=null});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){casca='ok';situacao()},function(){casca='falhou';situacao()});else casca='falhou';
+function ajuda(){tela('Salvar na tela',entrar);corpo.innerHTML='<div class="ajuda"><h2>iPhone e iPad</h2><ol><li>Abra esta página no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima). Se não aparecer, toque antes nos três pontinhos.</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li></ol><h2>Android</h2><ol><li>Abra esta página no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b>, no alto.</li><li>Escolha <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li></ol><h2>Depois</h2><p>Abra <b>pelo ícone</b>, com internet, e espere aparecer “Pronto”. Daí em diante funciona sem internet.</p><p>Crie os perfis das crianças só depois de salvar: o que se faz no navegador pode não passar para o ícone. Perfis e progresso ficam só neste aparelho, e apagar o ícone pode apagá-los.</p></div>'}
+function guardarCards(arqs){baixando=true;Guarda.completar(arqs,function(n,t){cards='Guardando no aparelho: '+n+' de '+t+'. Já pode estudar; deixe a tela ligada.';situacao();if(n%100===0)mandar('CARDS '+n+' de '+t)},
+  function(erro,n,t){baixando=false;cards=n===t?'Pronto: funciona sem internet.':'Guardados '+n+' de '+t+'. Abra de novo, com internet, para continuar.';
+    situacao();mandar('CARDS fim ('+onde()+'): '+n+' de '+t+(erro?' ERRO '+erro:''))})}
+
+/* ---- contas de cada baralho ---- */
+function vencido(c,hoje){return c[0]!==3||c[1]<=hoje}
+function contar(ds){var h=Agenda.dia(Date.now()),r={rever:0,vistos:0,total:0};ds.forEach(function(d){var p=ler(d.k),i;r.total+=d.q;
+  for(i in p){r.vistos++;if(vencido(p[i],h))r.rever++}});return r}
+function cota(l){var n=ler('novos-'+l.k),h=Agenda.dia(Date.now());return n.dia===h?n:{dia:h,feitos:0,extra:0}}
+function vagas(l){var n=cota(l);return Math.max(0,NOVOS+n.extra-n.feitos)}
+
+/* ---- desenhos: traço branco nas capas, florão rosado nos títulos ---- */
+function gira(n,de,ate,forma){var s='',i;for(i=0;i<n;i++)s+='<g transform="rotate('+(de+(ate-de)*i/n)+' 50 50)">'+forma+'</g>';return s}
+var FLORAO='<svg class="florao" viewBox="0 0 240 26" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 13H84M156 13H236M84 13c10-13 22-9 24 0-4 6-12 4-12-1M156 13c-10 13-22 9-24 0 4-6 12-4 12 1"/><circle cx="120" cy="13" r="4.5" fill="currentColor"/></svg>';
+var DESENHOS={
+  // rosácea de catedral
+  santos:'<circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="9"/>'+gira(12,0,360,'<path d="M50 41C43 31 43 20 50 15C57 20 57 31 50 41Z"/><circle cx="58.5" cy="13.5" r="2.6"/>'),
+  // coroa de louros
+  romana:'<circle cx="50" cy="50" r="33"/>'+gira(9,195,360,'<path d="M50 17C43 13 42 6 45 1C51 4 53 10 50 17ZM50 17C46 22 46 28 49 33C54 29 55 22 50 17Z"/>')+gira(9,165,0,'<path d="M50 17C57 13 58 6 55 1C49 4 47 10 50 17ZM50 17C54 22 54 28 51 33C46 29 45 22 50 17Z"/>'),
+  // coluna jônica
+  latine:'<path d="M18 12H82M22 17H78M33 32V82M39 32V82M46 32V82M54 32V82M61 32V82M67 32V82M28 82H72M24 88H76M18 94H82"/><path d="M50 21H28C15 21 15 38 27 38C36 38 36 27 28 27C23 27 23 33 27 33M50 21H72C85 21 85 38 73 38C64 38 64 27 72 27C77 27 77 33 73 33M36 31C44 27 56 27 64 31"/>',
+  // livro aberto com pena
+  quadro:'<path d="M50 5L28 24M50 5L72 24M8 24H92V92H8ZM17 33H83V83H17ZM17 74L38 52L54 68L65 58L83 74"/><circle cx="66" cy="45" r="5"/>',
+  gramatica:'<path d="M50 84C38 75 22 74 7 78V34C22 30 38 31 50 40C62 31 78 30 93 34V78C78 74 62 75 50 84ZM50 40V84M16 45C25 43 34 44 42 49M16 55C25 53 34 54 42 59M16 65C25 63 34 64 42 69M58 69C62 66 66 65 70 64"/><path d="M58 62C60 38 70 16 90 5C91 28 80 48 62 53M58 62C64 42 73 26 90 5"/>'};
+function desenho(k){return '<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(DESENHOS[k]||DESENHOS.santos)+'</svg>'}
+
+/* ---- senha: pedida uma vez por aparelho; ver cofre.js ---- */
+var pronto=null,cofre=null;
+function abrirCofre(ok){pronto=ok;var x=new XMLHttpRequest();x.open('GET','indice.bin');x.responseType='arraybuffer';x.onerror=falha;
+  x.onload=function(){if(x.status!==200||!x.response){falha();return}cofre=x.response;
+    if(!Cofre.serve){tela('',null);corpo.innerHTML='<div class="fim">Este navegador é antigo demais para abrir a página. Atualize-o ou use outro aparelho.</div>';return}
+    Cofre.lembrar(cofre,ok,senha)};x.send()}
+function senha(){tela('',null);document.body.className='casa';corpo.innerHTML='<h1 id="marca">Santos e Arte</h1>'+FLORAO;
+  if(!instalado()){botaoSalvar();por('p','nota','Salve na tela primeiro e abra pelo ícone. Assim a senha é digitada uma vez só.')}
+  por('p','sub','Digite a senha que veio com o link');var i=por('input'),b,e,indo=false;i.id='nome';i.setAttribute('aria-label','Senha');
+  [['autocomplete','off'],['autocapitalize','none'],['autocorrect','off'],['spellcheck','false']].forEach(function(a){i.setAttribute(a[0],a[1])});
+  e=por('p','erro');e.setAttribute('role','alert');b=por('button','','Entrar');b.id='entra';
+  function vai(){if(indo||!i.value.trim()){i.focus();return}indo=true;e.textContent='';b.textContent='Abrindo…';
+    Cofre.entrar(i.value,cofre,pronto,function(){indo=false;b.textContent='Entrar';e.textContent='A senha não confere. Veja a mensagem e tente de novo.';i.focus()})}
+  b.onclick=vai;i.onkeydown=function(ev){if(ev.keyCode===13)vai()}}
+function creditos(){tela('Créditos das imagens',entrar);corpo.innerHTML='<div id="creditos"></div>';cartas('d/creditos.json',function(c){if($('creditos'))$('creditos').innerHTML=c.h})}
+
+/* ---- perfis: nome, desenho e progresso de cada criança, só neste aparelho ---- */
+var perfil=null,MEDALHAS=[
+  ['#a04a63','<path d="M50 80C20 58 18 34 34 28C43 25 49 32 50 39C51 32 57 25 66 28C82 34 80 58 50 80Z"/>'],
+  ['#4d6c93','<path d="M50 18L59 41L83 42L64 57L71 81L50 67L29 81L36 57L17 42L41 41Z"/>'],
+  ['#55735f',gira(6,0,360,'<path d="M50 42C40 36 40 22 50 17C60 22 60 36 50 42Z"/>')+'<circle cx="50" cy="50" r="8"/>'],
+  ['#8a6420','<path d="M22 72L18 34L36 50L50 24L64 50L82 34L78 72ZM22 80H78"/><circle cx="50" cy="61" r="4"/>'],
+  ['#765a8c','<path d="M62 20C40 20 26 36 26 52C26 69 40 82 58 80C46 73 41 62 42 50C43 37 50 27 62 20ZM70 40V52M64 46H76"/>'],
+  ['#3f7377','<path d="M16 50C32 28 58 28 84 66M16 50C32 72 58 72 84 34"/><circle cx="33" cy="47" r="2"/>'],
+  ['#a3553a','<circle cx="50" cy="50" r="15"/>'+gira(12,0,360,'<path d="M50 28V17"/>')],
+  ['#5d5480','<path d="M50 14V86M50 14C44 20 44 26 50 30C56 26 56 20 50 14M50 40C34 24 20 34 26 46C31 54 42 52 50 58C58 52 69 54 74 46C80 34 66 24 50 40M38 66H62"/>']];
+// cores da tela: 0 = rosa, 1 = azul
+function tema(t){document.documentElement.className=t?'azul-tema':'';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t?'#eef3f8':'#fbf1f1'}
+function perfis(){try{return JSON.parse(localStorage.getItem('perfis'))||[]}catch(e){return []}}
+function guardarPerfis(l){try{localStorage.setItem('perfis',JSON.stringify(l));return true}catch(e){alert('Este navegador não deixou guardar o perfil. Saia da navegação privada.');return false}}
+function medalha(n){var m=MEDALHAS[n]||MEDALHAS[0],e=document.createElement('span');e.className='medalha';e.style.background=m[0];
+  e.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+m[1]+'</svg>';return e}
+function por(tag,cl,texto){var e=document.createElement(tag);if(cl)e.className=cl;if(texto)e.textContent=texto;corpo.appendChild(e);return e}
+function botaoSalvar(){if(instalado())return;var s=por('button','','Salvar na tela de início');s.id='salvar';s.onclick=function(){if(instalar){instalar.prompt();instalar=null}else ajuda()}}
+function entrar(){if(!indice.length){senha();return}var l=perfis();if(perfil)inicio();else if(l.length===1){perfil=l[0];inicio()}else escolher()}
+function escolher(editar){perfil=null;desfazer=null;var l=perfis();tema(l.length&&l.every(function(p){return p.t})?1:0);tela('',null);document.body.className='casa';corpo.innerHTML='<h1 id="marca">Santos e Arte</h1>'+FLORAO;
+  botaoSalvar();if(!instalado()&&!l.length)por('p','nota','Salve na tela antes de criar os perfis: o que se faz no navegador pode não passar para o ícone.');
+  por('p','sub',editar?'Qual perfil quer mudar?':l.length?'Quem vai estudar?':'Crie um perfil para cada criança');
+  l.forEach(function(p){var b=por('button','perfil');b.appendChild(medalha(p.m));b.appendChild(document.createTextNode(p.n));b.onclick=function(){if(editar)formulario(p);else{perfil=p;inicio()}}});
+  if(!editar){var b=por('button','perfil'),m=medalha(0);m.style.background='';m.className='medalha novo';m.firstChild.setAttribute('stroke','currentColor');m.firstChild.innerHTML='<path d="M50 30V70M30 50H70"/>';b.appendChild(m);b.appendChild(document.createTextNode('Novo perfil'));b.onclick=function(){formulario(null)}}
+  if(l.length)por('button','fio',editar?'Pronto':'Mudar ou apagar um perfil').onclick=function(){escolher(!editar)};
+  var g=por('div','',guarda);g.id='guarda'}
+function formulario(p){var l=perfis(),m=p?p.m:l.length%MEDALHAS.length,cor=p&&p.t?1:0,sai=function(){escolher(!!p)};tela(p?'Mudar perfil':'Novo perfil',sai);corpo.style.textAlign='center';
+  por('p','sub','Nome da criança');var i=por('input');i.id='nome';i.maxLength=20;i.setAttribute('aria-label','Nome da criança');i.setAttribute('autocomplete','off');i.value=p?p.n:'';
+  por('p','sub','Escolha um desenho');var e=MEDALHAS.map(function(_,n){var b=por('button','escolha'+(n===m?' sim':''));b.setAttribute('aria-label','Desenho '+(n+1));b.appendChild(medalha(n));
+    b.onclick=function(){e[m].className='escolha';m=n;b.className='escolha sim'};return b});
+  por('p','sub cores','Cores da página');var cs=['Rosa','Azul'].map(function(nome,t){var b=por('button','cor cor'+t);b.appendChild(document.createElement('span'));b.appendChild(document.createTextNode(nome));
+    b.onclick=function(){pinta(t)};return b});
+  function pinta(t){cor=t;tema(t);cs.forEach(function(b,k){b.className='cor cor'+k+(k===t?' sim':'');b.setAttribute('aria-pressed',k===t)})}
+  pinta(cor);
+  function salvar(){var n=i.value.replace(/\s+/g,' ').trim(),l=perfis();if(!n){i.focus();return}
+    if(l.some(function(x){return x.n.toLowerCase()===n.toLowerCase()&&(!p||x.id!==p.id)})){alert('Já existe um perfil com esse nome.');return}
+    if(p)l.forEach(function(x){if(x.id===p.id){x.n=n;x.m=m;x.t=cor}});else l.push({id:'p'+Date.now().toString(36),n:n,m:m,t:cor});
+    if(!guardarPerfis(l))return;if(p)escolher();else{perfil=l[l.length-1];inicio()}}
+  i.onkeydown=function(ev){if(ev.keyCode===13)salvar()};
+  if(p)por('button','fio','Apagar este perfil').onclick=function(){if(!confirm('Apagar o perfil de '+p.n+' e todo o progresso? Não dá para desfazer.'))return;
+    if(!guardarPerfis(perfis().filter(function(x){return x.id!==p.id})))return;
+    Object.keys(localStorage).forEach(function(k){if(k.indexOf('fc-'+p.id+'-')===0)localStorage.removeItem(k)});escolher()};
+  botoes([['Salvar','verde',salvar]])}
+function inicio(){desfazer=null;tela('',null);document.body.className='casa';corpo.innerHTML='<h1 id="marca">Santos e Arte</h1>'+FLORAO;tema(perfil.t);botaoSalvar();var q=por('button');q.id='quem';q.appendChild(medalha(perfil.m));q.appendChild(document.createTextNode(perfil.n));var t=document.createElement('small');t.textContent='Trocar';q.appendChild(t);q.onclick=function(){escolher()};
+  indice.forEach(function(l){var r=contar(l.d),b=document.createElement('button'),novos=Math.min(vagas(l),r.total-r.vistos),c;
+  b.className='livro';b.style.background=perfil.t?l.c2:l.c;b.innerHTML='<span class="capa">'+desenho(l.i)+'<b></b><em></em><small></small></span>';c=b.firstChild;
+  c.querySelector('b').textContent=l.t;c.querySelector('em').textContent=l.s;
+  c.querySelector('small').textContent=r.rever||novos?(r.rever?r.rever+' para rever'+(novos?' · ':''):'')+(novos?novos+(novos===1?' novo':' novos'):''):'Feito por hoje';
+  b.onclick=function(){abrir(l,l.d,l.t)};corpo.appendChild(b)});
+  var g=document.createElement('div');g.id='guarda';g.textContent=guarda;corpo.appendChild(g);g=document.createElement('div');g.id='rodape';g.innerHTML='<a href="#">Créditos das imagens</a>';g.firstChild.onclick=function(e){e.preventDefault();creditos()};corpo.appendChild(g)}
+function livro(l){inicio();return;desfazer=null;tela(l.t+' · '+l.s,inicio);l.d.forEach(function(d){var s=contar([d]),b=document.createElement('button');
+  b.className='linha';b.innerHTML='<i></i><span></span>';b.lastChild.textContent=d.n;
+  b.firstChild.className=s.rever?'rever':'';b.firstChild.textContent=s.rever?s.rever+' para rever':s.vistos+' de '+d.q;b.onclick=function(){abrir(l,[d],d.n)};corpo.appendChild(b)});
+  botoes([['Estudar hoje','verde',function(){abrir(l,l.d,l.t)}]])}
+
+/* ---- estudo: fila como no Anki ---- */
+function abrir(l,ds,nome){tela(nome,function(){livro(l)});corpo.innerHTML='<div class="fim">Abrindo…</div>';
+  var h=Agenda.dia(Date.now()),faltam=vagas(l),lista=[],prog={},usar=[];
+  ds.forEach(function(d){var p=ler(d.k),n=0,rever=false,i;for(i in p){n++;if(vencido(p[i],h))rever=true}
+    var pega=Math.min(faltam,d.q-n);faltam-=pega;if(rever||pega)usar.push([d,p,pega])});
+  (function passo(k){if(k===usar.length){estudar(l,ds,nome,lista,prog);return}
+    var u=usar[k];prog[u[0].k]=u[1];cartas('d/'+u[0].a+'.json',function(cs){var n=u[2];cs.forEach(function(c){var e=u[1][c[0]];
+      if(e?vencido(e,h):n-->0)lista.push({d:u[0],c:c})});passo(k+1)})})(0)}
+function espera(o){if(o[2])return o[2]<31?o[2]+(o[2]===1?' dia':' dias'):o[2]<365?(o[2]/30.4).toFixed(1).replace('.',',')+' meses':(o[2]/365).toFixed(1).replace('.',',')+' anos';
+  return Math.round(o[1]/60)+' min'}
+function estudar(l,ds,nome,lista,prog){
+  var feitos=0,sair=function(){livro(l)};desfazer=null;
+  function est(x){return prog[x.d.k][x.c[0]]}
+  function escolher(){ // passo de minutos já vencido; revisão; novo; por fim adianta o passo de minutos
+    var s=Date.now()/1000,m=null,r=null,n=null;lista.forEach(function(x){var e=est(x);
+      if(!e){if(!n)n=x}else if(e[0]===3){if(!r)r=x}else if(!m||e[1]<est(m)[1])m=x});
+    return m&&est(m)[1]<=s?m:r||n||m}
+  function mostrar(x,verso){var e=document.createElement('div'),o;e.id='cartao';e.className=verso?'v':'';
+    e.innerHTML=(verso?x.c[2].split('~F~').join(x.c[1]):x.c[1]).replace(/src="m\//g,'data-m="m/');figuras.splice(0).forEach(function(u){(window.URL||window.webkitURL).revokeObjectURL(u)});
+    corpo.innerHTML='';corpo.appendChild(e);[].forEach.call(e.querySelectorAll('img[data-m]'),figura);window.scrollTo(0,0);
+    $('conta').textContent=lista.length===1?'último':'faltam '+lista.length;$('desfaz').style.display=desfazer?'':'none';
+    if(!verso){botoes([['Ver resposta','azul',function(){mostrar(x,true)}]]);return}
+    o=Agenda.opcoes(est(x),Date.now(),Math.random());
+    botoes([['De novo','verm'],['Difícil','ouro'],['Bom','verde'],['Fácil','azul']].map(function(b,i){
+      return [b[0],b[1],function(){responder(x,o[i][0])},espera(o[i])]}))}
+  function responder(x,novo){var k=x.d.k,id=x.c[0],antes=est(x),c=cota(l),pos=lista.indexOf(x);
+    if(!antes){c.feitos++;gravar('novos-'+l.k,c)}
+    prog[k][id]=novo;gravar(k,prog[k]);feitos++;if(novo[0]===3)lista.splice(pos,1);
+    desfazer=function(){desfazer=null;feitos--;if(antes)prog[k][id]=antes;else{delete prog[k][id];c.feitos--;gravar('novos-'+l.k,c)}
+      gravar(k,prog[k]);if(lista.indexOf(x)<0)lista.splice(pos,0,x);tela(nome,sair);mostrar(x,false)};
+    proximo()}
+  function proximo(){var x=escolher(),r,e,b;if(x){mostrar(x,false);return}
+    tela(nome,sair);$('desfaz').style.display=desfazer?'':'none';r=contar(ds);e=document.createElement('div');e.className='fim';
+    e.innerHTML=FLORAO+(feitos?'Muito bem! Por hoje terminou.':'Por hoje está tudo feito aqui.');corpo.appendChild(e);
+    b=[['Voltar','azul',sair]];
+    if(r.vistos<r.total)b.push(['Mais '+NOVOS+' novos','verde',function(){var c=cota(l);c.extra=c.feitos;gravar('novos-'+l.k,c);abrir(l,ds,nome)}]);
+    botoes(b);mandar('estudou '+feitos)}
+  tela(nome,sair);proximo()}
+abrirCofre(function(i){indice=i.livros;window.VERSOES=i.arqs;
+  Guarda.iniciar(function(b){entrar();mandar('BANCO '+b);if(instalado()){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();guardarCards(i.arqs)}},function(m){cards='Este aparelho não deixou guardar os cards ('+m+').';entrar();mandar('BANCO falhou: '+m)})});
+})();
+</script></body></html>
